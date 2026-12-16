@@ -46,7 +46,6 @@ impl WeekLoadPurpose {
 
 /// Without employee references, every employee with a calendar is loaded.
 #[tauri::command]
-#[specta::specta]
 pub async fn load_week_events(
     app: tauri::AppHandle,
     week_start: String,
@@ -85,7 +84,6 @@ pub async fn load_week_events(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn create_assignment(
     app: tauri::AppHandle,
     input: CreateAssignmentInput,
@@ -110,7 +108,6 @@ pub async fn create_assignment(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn update_assignment(
     app: tauri::AppHandle,
     input: UpdateAssignmentInput,
@@ -143,7 +140,6 @@ pub async fn update_assignment(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn move_assignment(
     app: tauri::AppHandle,
     input: MoveAssignmentInput,
@@ -180,7 +176,6 @@ pub async fn move_assignment(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn reorder_assignment(
     app: tauri::AppHandle,
     input: ReorderAssignmentInput,
@@ -206,7 +201,6 @@ pub async fn reorder_assignment(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn delete_assignment(
     app: tauri::AppHandle,
     href: String,
@@ -233,7 +227,6 @@ pub async fn delete_assignment(
 
 /// Returns nothing; the failures event reports the worker days still failing.
 #[tauri::command]
-#[specta::specta]
 pub async fn retry_daylite_appointment_sync(app: tauri::AppHandle) {
     retry_failed_in_app(&app).await;
 }

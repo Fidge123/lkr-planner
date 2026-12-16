@@ -39,7 +39,6 @@ impl DayliteCategoryListDto {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_project_category_colors(
     app: tauri::AppHandle,
 ) -> Result<HashMap<String, String>, AppError> {

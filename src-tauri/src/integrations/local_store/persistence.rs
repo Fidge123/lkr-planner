@@ -14,7 +14,6 @@ const STORE_FILE_NAME: &str = "local-store.json";
 static STORE: StoreCell = StoreCell::new();
 
 #[tauri::command]
-#[specta::specta]
 pub fn load_local_store(app: tauri::AppHandle) -> Result<LocalStore, AppError> {
     store_path(&app)
         .map_err(read_failed)
@@ -30,7 +29,6 @@ pub fn load_local_store(app: tauri::AppHandle) -> Result<LocalStore, AppError> {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub fn save_display_settings(
     app: tauri::AppHandle,
     settings: DisplaySettings,
@@ -39,13 +37,11 @@ pub fn save_display_settings(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub fn telemetry_get_settings(app: tauri::AppHandle) -> TelemetrySettings {
     app.state::<TelemetryState>().recorder().settings()
 }
 
 #[tauri::command]
-#[specta::specta]
 pub fn telemetry_set_enabled(
     app: tauri::AppHandle,
     enabled: bool,

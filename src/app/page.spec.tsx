@@ -1,8 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type {
-  CalendarCellEvent,
-  PlanningContactRecord,
-} from "../generated/tauri";
+import type { PlanningContactRecord } from "../generated/tauri";
+import type { CalendarCellEvent } from "../services/assignments";
 import { renderComponent } from "../test/render-component";
 import type { HolidaysState } from "./hooks/use-holidays";
 import { categoryColorsQuery } from "./hooks/use-project-category-colors";

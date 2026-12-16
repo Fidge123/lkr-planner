@@ -2,11 +2,11 @@ import { TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import type {
-  CalendarCellEvent,
   EmployeeSetting,
   PlanningContactRecord,
 } from "../../generated/tauri";
 import { recordLastAssignedProject } from "../../services/assignment-suggestions";
+import type { CalendarCellEvent } from "../../services/assignments";
 import { createAssignment } from "../../services/assignments";
 import type { DropPreview } from "../hooks/use-appointment-drag";
 import { useWeekCache } from "../hooks/use-planning-assignments";

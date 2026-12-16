@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { CalendarCellEvent } from "../generated/tauri";
+import type { CalendarCellEvent } from "../services/assignments";
 import {
   activeHighlightForWeek,
   type CellEvent,

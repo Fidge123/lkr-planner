@@ -3,18 +3,19 @@
 
 import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 import type { InvokeOptions } from "@tauri-apps/api/core";
+import * as __TAURI_EVENT from "@tauri-apps/api/event";
 
 /** Commands */
 export const commands = {
 	loadLocalStore: (options?: InvokeOptions) => typedError<LocalStore, AppError>(__TAURI_INVOKE("load_local_store", undefined, options)),
 	saveDisplaySettings: (settings: DisplaySettings, options?: InvokeOptions) => typedError<null, AppError>(__TAURI_INVOKE("save_display_settings", { settings }, options)),
-	/**  Without employee references, every employee with a calendar is loaded. */
+	/** Without employee references, every employee with a calendar is loaded. */
 	loadWeekEvents: (weekStart: string, employeeReferences: string[] | null, purpose: WeekLoadPurpose, options?: InvokeOptions) => typedError<EmployeeWeekEvents[], AppError>(__TAURI_INVOKE("load_week_events", { weekStart, employeeReferences, purpose }, options)),
 	getHolidaysForWeek: (weekStart: string, options?: InvokeOptions) => typedError<Holiday[], AppError>(__TAURI_INVOKE("get_holidays_for_week", { weekStart }, options)),
 	dayliteConnectRefreshToken: (request: DayliteRefreshTokenRequest, options?: InvokeOptions) => typedError<DayliteTokenSyncStatus, AppError>(__TAURI_INVOKE("daylite_connect_refresh_token", { request }, options)),
 	dayliteSearchProjects: (input: DayliteSearchInput, options?: InvokeOptions) => typedError<DayliteSearchResult<DayliteProjectSummary>, AppError>(__TAURI_INVOKE("daylite_search_projects", { input }, options)),
 	dayliteQueryOverdueProjects: (options?: InvokeOptions) => typedError<DayliteProjectSummary[], AppError>(__TAURI_INVOKE("daylite_query_overdue_projects", undefined, options)),
-	/**  A reference that neither Daylite nor the cache could resolve maps to no project. */
+	/** A reference that neither Daylite nor the cache could resolve maps to no project. */
 	resolveWeekProjects: (projectRefs: string[], forceRefresh: boolean, options?: InvokeOptions) => typedError<{ [key in string]: ResolvedProject | null }, AppError>(__TAURI_INVOKE("resolve_week_projects", { projectRefs, forceRefresh }, options)),
 	dayliteProjectCategoryColors: (options?: InvokeOptions) => typedError<{ [key in string]: string }, AppError>(__TAURI_INVOKE("daylite_project_category_colors", undefined, options)),
 	dayliteOpenProject: (projectRef: string, options?: InvokeOptions) => typedError<null, AppError>(__TAURI_INVOKE("daylite_open_project", { projectRef }, options)),
@@ -25,7 +26,7 @@ export const commands = {
 	moveAssignment: (input: MoveAssignmentInput, options?: InvokeOptions) => typedError<MoveAssignmentResult, AppError>(__TAURI_INVOKE("move_assignment", { input }, options)),
 	reorderAssignment: (input: ReorderAssignmentInput, options?: InvokeOptions) => typedError<null, AppError>(__TAURI_INVOKE("reorder_assignment", { input }, options)),
 	deleteAssignment: (href: string, overrideProtection: boolean, options?: InvokeOptions) => typedError<null, AppError>(__TAURI_INVOKE("delete_assignment", { href, overrideProtection }, options)),
-	/**  Returns nothing; the failures event reports the worker days still failing. */
+	/** Returns nothing; the failures event reports the worker days still failing. */
 	retryDayliteAppointmentSync: (options?: InvokeOptions) => __TAURI_INVOKE<void>("retry_daylite_appointment_sync", undefined, options),
 	zepSaveCredentials: (rootUrl: string, username: string, password: string, options?: InvokeOptions) => typedError<null, AppError>(__TAURI_INVOKE("zep_save_credentials", { rootUrl, username, password }, options)),
 	zepLoadCredentials: (options?: InvokeOptions) => typedError<ZepCredentialsInfo | null, AppError>(__TAURI_INVOKE("zep_load_credentials", undefined, options)),
@@ -35,6 +36,42 @@ export const commands = {
 	telemetryGetSettings: (options?: InvokeOptions) => __TAURI_INVOKE<TelemetrySettings>("telemetry_get_settings", undefined, options),
 	telemetrySetEnabled: (enabled: boolean, options?: InvokeOptions) => typedError<TelemetrySettings, AppError>(__TAURI_INVOKE("telemetry_set_enabled", { enabled }, options)),
 	telemetryCaptureFrontendError: (error: FrontendErrorInput, options?: InvokeOptions) => __TAURI_INVOKE<void>("telemetry_capture_frontend_error", { error }, options),
+};
+
+/** Built-in Tauri events */
+export const tauriEvents = {
+	/** A window was resized. Payload: the new inner size, in physical pixels. */
+	windowResized: makeEvent<{ width: number; height: number }>("tauri://resize"),
+	/** A window moved. Payload: the new outer position, in physical pixels. */
+	windowMoved: makeEvent<{ x: number; y: number }>("tauri://move"),
+	/** The user requested that a window close. */
+	windowCloseRequested: makeEvent<null>("tauri://close-requested"),
+	/** A window was destroyed. */
+	windowDestroyed: makeEvent<null>("tauri://destroyed"),
+	/** A window gained focus. */
+	windowFocus: makeEvent<null>("tauri://focus"),
+	/** A window lost focus. */
+	windowBlur: makeEvent<null>("tauri://blur"),
+	/** The scale factor of the monitor a window is on changed. Payload: the new scale factor and inner size, in physical pixels. */
+	windowScaleFactorChanged: makeEvent<{ scaleFactor: number; size: { width: number; height: number } }>("tauri://scale-change"),
+	/** The system or window theme changed. */
+	windowThemeChanged: makeEvent<"light" | "dark">("tauri://theme-changed"),
+	/** A window was created. */
+	windowCreated: makeEvent<{ label: string }>("tauri://window-created"),
+	/** A window's event loop was suspended. Mobile only. */
+	windowSuspended: makeEvent<null>("tauri://suspended"),
+	/** A window's event loop was resumed. Mobile only. */
+	windowResumed: makeEvent<null>("tauri://resumed"),
+	/** A webview was created. */
+	webviewCreated: makeEvent<{ label: string }>("tauri://webview-created"),
+	/** The user dragged files onto a window. Payload: the dragged paths and the pointer position. */
+	dragEnter: makeEvent<{ paths: string[]; position: { x: number; y: number } }>("tauri://drag-enter"),
+	/** The user is moving dragged files over a window. Payload: the pointer position. */
+	dragOver: makeEvent<{ position: { x: number; y: number } }>("tauri://drag-over"),
+	/** The user dropped files onto a window. Payload: the dropped paths and the pointer position. */
+	dragDrop: makeEvent<{ paths: string[]; position: { x: number; y: number } }>("tauri://drag-drop"),
+	/** The drag operation left a window or was cancelled. */
+	dragLeave: makeEvent<null>("tauri://drag-leave"),
 };
 
 /* Constants */
@@ -50,7 +87,7 @@ export type ApiEndpoints = {
 /**  Only `user_message` is meant for the user. */
 export type AppError = {
 	code: AppErrorCode,
-	httpStatus: number | null,
+	httpStatus?: number | null,
 	userMessage: string,
 	technicalMessage: string,
 };
@@ -66,14 +103,14 @@ export type CalendarCellEvent = {
 	uid: string,
 	kind: CalendarEventKind,
 	title: string,
-	projectStatus: string | null,
-	projectCategory: string | null,
+	projectStatus?: string | null,
+	projectCategory?: string | null,
 	date: string,
-	startTime: string | null,
-	endTime: string | null,
-	href: string | null,
-	projectRef: string | null,
-	orderIndex: number | null,
+	startTime?: string | null,
+	endTime?: string | null,
+	href?: string | null,
+	projectRef?: string | null,
+	orderIndex?: number | null,
 	projectPending: boolean,
 };
 
@@ -87,15 +124,15 @@ export type CreateAssignmentInput = {
 };
 
 export type DayliteCache = {
-	lastSyncedAt: string | null,
+	lastSyncedAt?: string | null,
 	contacts: DayliteContactCacheEntry[],
 };
 
 export type DayliteContactCacheEntry = {
 	reference: string,
-	fullName: string | null,
-	nickname: string | null,
-	category: string | null,
+	fullName?: string | null,
+	nickname?: string | null,
+	category?: string | null,
 	urls: DayliteContactUrl[],
 };
 
@@ -125,7 +162,7 @@ export type DayliteRefreshTokenRequest = {
 
 export type DayliteSearchInput = {
 	searchTerm: string,
-	limit: number | null,
+	limit?: number | null,
 	statuses?: string[] | null,
 	fullRecords?: boolean | null,
 	start?: string | null,
@@ -163,14 +200,14 @@ export type EmployeeSetting = {
 export type EmployeeWeekEvents = {
 	employeeReference: string,
 	events: CalendarCellEvent[],
-	error: string | null,
+	error?: string | null,
 };
 
 export type FrontendErrorInput = {
 	source: FrontendErrorSource,
 	name: string,
 	message: string,
-	context: string | null,
+	context?: string | null,
 };
 
 export type FrontendErrorSource = "render" | "uncaughtError" | "unhandledRejection";
@@ -203,7 +240,7 @@ export type MoveAssignmentInput = {
 	date: string,
 	projectRef: string,
 	projectName: string,
-	orderIndex: number | null,
+	orderIndex?: number | null,
 };
 
 /**  CalDAV has no atomic cross-collection move, so the target copy is created first and the source deleted afterwards, which can leave a partial move. */
@@ -229,7 +266,7 @@ export type ReorderAssignmentInput = {
 export type ResolvedProject = {
 	name: string,
 	status: string,
-	category: string | null,
+	category?: string | null,
 };
 
 export type TelemetrySettings = {
@@ -244,7 +281,7 @@ export type UpdateAssignmentInput = {
 	projectRef: string,
 	projectName: string,
 	/**  Position among the target day's assignments. None keeps the assignment where it is. */
-	orderIndex: number | null,
+	orderIndex?: number | null,
 	/**  The user deliberately unlocked a fixed appointment for this one write. */
 	overrideProtection: boolean,
 };
@@ -260,7 +297,7 @@ export type ZepCalendar = {
 export type ZepCalendarTestResult = {
 	success: boolean,
 	timestamp: string,
-	errorMessage: string | null,
+	errorMessage?: string | null,
 };
 
 export type ZepCredentialTestResult = {
@@ -280,4 +317,29 @@ async function typedError<T, E>(result: Promise<T>): Promise<{ status: "ok"; dat
         if (e instanceof Error) throw e;
         return { status: "error", error: e as any };
     }
+}
+
+type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;
+
+type EventEmitTo<T> = [T] extends [null] ? (target: __TAURI_EVENT.EventTarget | string) => Promise<void> : (target: __TAURI_EVENT.EventTarget | string, payload: T) => Promise<void>;
+
+function makeEvent<TListen, TEmit = TListen>(name: string, serialize?: (payload: TEmit) => unknown, deserialize?: (payload: any) => TListen) {
+    const mapEvent = (cb: __TAURI_EVENT.EventCallback<TListen>) => (event: __TAURI_EVENT.Event<any>) => cb({ ...event, payload: deserialize ? deserialize(event.payload) : event.payload });
+    const mapPayload = (payload: TEmit) => serialize ? serialize(payload) : payload;
+
+    const base = {
+        listen: (cb: __TAURI_EVENT.EventCallback<TListen>) => __TAURI_EVENT.listen(name, mapEvent(cb)),
+        once: (cb: __TAURI_EVENT.EventCallback<TListen>) => __TAURI_EVENT.once(name, mapEvent(cb)),
+        emit: ((payload: TEmit) => __TAURI_EVENT.emit(name, mapPayload(payload)) as unknown) as EventEmit<TEmit>,
+        emitTo: ((to: __TAURI_EVENT.EventTarget | string, payload: TEmit) => __TAURI_EVENT.emitTo(to, name, mapPayload(payload)) as unknown) as EventEmitTo<TEmit>
+    };
+
+    const fn = (target: import("@tauri-apps/api/webview").Webview | import("@tauri-apps/api/window").Window) => ({
+        listen: (cb: __TAURI_EVENT.EventCallback<TListen>) => target.listen(name, mapEvent(cb)),
+        once: (cb: __TAURI_EVENT.EventCallback<TListen>) => target.once(name, mapEvent(cb)),
+        emit: ((payload: TEmit) => target.emit(name, mapPayload(payload)) as unknown) as EventEmit<TEmit>,
+        emitTo: ((to: __TAURI_EVENT.EventTarget | string, payload: TEmit) => target.emitTo(to, name, mapPayload(payload)) as unknown) as EventEmitTo<TEmit>
+    });
+
+    return Object.assign(fn, base);
 }

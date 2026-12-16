@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import type { CalendarCellEvent, EmployeeWeekEvents } from "../generated/tauri";
+import type {
+  CalendarCellEvent,
+  EmployeeWeekEvents,
+} from "../services/assignments";
 import {
   applyResolvedProjects,
   createEditSequence,

@@ -4,7 +4,6 @@ use crate::integrations::telemetry::observe::observe;
 use tauri_plugin_opener::OpenerExt;
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_open_project(
     app: tauri::AppHandle,
     project_ref: String,

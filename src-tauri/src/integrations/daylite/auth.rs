@@ -10,7 +10,6 @@ use crate::integrations::telemetry::events::{Integration, Operation};
 use crate::integrations::telemetry::observe::observe;
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_connect_refresh_token(
     app: tauri::AppHandle,
     request: DayliteRefreshTokenRequest,

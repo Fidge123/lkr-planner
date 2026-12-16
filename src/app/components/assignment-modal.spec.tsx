@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, mock } from "bun:test";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import type {
-  CalendarCellEvent,
   DayliteProjectSummary,
   UpdateAssignmentInput,
 } from "../../generated/tauri";
 import { resetLastAssignedProject } from "../../services/assignment-suggestions";
+import type { CalendarCellEvent } from "../../services/assignments";
 import { commandFailed, commandOk } from "../../test/app-error";
 import { mockCommands } from "../../test/mock-commands";
 import { renderComponent } from "../../test/render-component";

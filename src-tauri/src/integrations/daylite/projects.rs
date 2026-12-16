@@ -2,7 +2,6 @@ use crate::integrations::telemetry::events::{Integration, Operation};
 use crate::integrations::telemetry::observe::observe;
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_query_overdue_projects(
     app: tauri::AppHandle,
 ) -> Result<Vec<DayliteProjectSummary>, AppError> {
@@ -21,7 +20,6 @@ pub async fn daylite_query_overdue_projects(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_search_projects(
     app: tauri::AppHandle,
     input: DayliteSearchInput,
@@ -287,7 +285,6 @@ const PROJECT_RESOLUTION_CONCURRENCY: usize = 6;
 
 /// A reference that neither Daylite nor the cache could resolve maps to no project.
 #[tauri::command]
-#[specta::specta]
 pub async fn resolve_week_projects(
     app: tauri::AppHandle,
     project_refs: Vec<String>,

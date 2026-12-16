@@ -1,11 +1,12 @@
 import {
   type CreateAssignmentInput,
   commands,
-  type EmployeeWeekEvents,
+  type CalendarCellEvent as GeneratedCalendarCellEvent,
+  type EmployeeWeekEvents as GeneratedEmployeeWeekEvents,
+  type ResolvedProject as GeneratedResolvedProject,
   type MoveAssignmentInput,
   type MoveAssignmentResult,
   type ReorderAssignmentInput,
-  type ResolvedProject,
   type UpdateAssignmentInput,
   type WeekLoadPurpose,
 } from "../generated/tauri";
@@ -14,26 +15,70 @@ import { callCommand } from "./command-result";
 const saveFailedMessage = "Die Änderung konnte nicht gespeichert werden.";
 const moveFailedMessage = "Der Einsatz konnte nicht verschoben werden.";
 
+export type CalendarCellEvent = Required<GeneratedCalendarCellEvent>;
+
+export interface EmployeeWeekEvents {
+  employeeReference: string;
+  events: CalendarCellEvent[];
+  error: string | null;
+}
+
 /** Without employee references, every employee with a calendar is loaded. */
-export function loadWeekEvents(
+export async function loadWeekEvents(
   weekStart: string,
   employeeReferences: string[] | null,
   purpose: WeekLoadPurpose,
 ): Promise<EmployeeWeekEvents[]> {
-  return callCommand(
+  const rows = await callCommand(
     commands.loadWeekEvents(weekStart, employeeReferences, purpose),
     "Die Einsätze konnten nicht geladen werden.",
   );
+  return rows.map(toEmployeeWeekEvents);
 }
 
+function toEmployeeWeekEvents({
+  employeeReference,
+  events,
+  error,
+}: GeneratedEmployeeWeekEvents): EmployeeWeekEvents {
+  return {
+    employeeReference,
+    events: events.map(toCalendarCellEvent),
+    error: error ?? null,
+  };
+}
+
+function toCalendarCellEvent(
+  event: GeneratedCalendarCellEvent,
+): CalendarCellEvent {
+  return {
+    ...event,
+    projectStatus: event.projectStatus ?? null,
+    projectCategory: event.projectCategory ?? null,
+    startTime: event.startTime ?? null,
+    endTime: event.endTime ?? null,
+    href: event.href ?? null,
+    projectRef: event.projectRef ?? null,
+    orderIndex: event.orderIndex ?? null,
+  };
+}
+
+export type ResolvedProject = Required<GeneratedResolvedProject>;
+
 /** A reference that neither Daylite nor the cache could resolve maps to null. */
-export function resolveWeekProjects(
+export async function resolveWeekProjects(
   projectRefs: string[],
   forceRefresh: boolean,
 ): Promise<Partial<Record<string, ResolvedProject | null>>> {
-  return callCommand(
+  const projects = await callCommand(
     commands.resolveWeekProjects(projectRefs, forceRefresh),
     "Die Projekte konnten nicht geladen werden.",
+  );
+  return Object.fromEntries(
+    Object.entries(projects).map(([ref, project]) => [
+      ref,
+      project ? { ...project, category: project.category ?? null } : null,
+    ]),
   );
 }
 

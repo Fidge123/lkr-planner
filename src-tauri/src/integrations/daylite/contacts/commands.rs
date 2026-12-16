@@ -6,7 +6,6 @@ use crate::integrations::telemetry::events::{Integration, Operation};
 use crate::integrations::telemetry::observe::observe;
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_list_cached_contacts(
     app: tauri::AppHandle,
 ) -> Result<Vec<PlanningContactRecord>, AppError> {

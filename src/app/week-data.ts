@@ -2,7 +2,7 @@ import type {
   CalendarCellEvent,
   EmployeeWeekEvents,
   ResolvedProject,
-} from "../generated/tauri";
+} from "../services/assignments";
 import { isProtectedAssignment } from "./components/assignment-modal-logic";
 
 export interface WeekData {

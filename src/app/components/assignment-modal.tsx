@@ -1,5 +1,5 @@
 import { Lock } from "lucide-react";
-import type { CalendarCellEvent } from "../../generated/tauri";
+import type { CalendarCellEvent } from "../../services/assignments";
 import { useAssignmentModal } from "../hooks/use-assignment-modal";
 import type { ModalSaveAction } from "../next-day-quick-add";
 import { fixedAppointmentNotice } from "./assignment-modal-logic";

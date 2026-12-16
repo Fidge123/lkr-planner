@@ -1,4 +1,4 @@
-import type { CalendarCellEvent } from "../generated/tauri";
+import type { CalendarCellEvent } from "../services/assignments";
 import {
   type ProjectCategoryColors,
   projectCategoryColor,

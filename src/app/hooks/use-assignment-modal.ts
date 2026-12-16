@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type {
-  CalendarCellEvent,
-  DayliteProjectSummary,
-} from "../../generated/tauri";
+import type { DayliteProjectSummary } from "../../generated/tauri";
 import { recordLastAssignedProject } from "../../services/assignment-suggestions";
+import type { CalendarCellEvent } from "../../services/assignments";
 import {
   createAssignment,
   deleteAssignment,

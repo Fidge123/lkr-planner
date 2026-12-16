@@ -1,8 +1,7 @@
 import type { AppError } from "../generated/tauri";
 
 type CommandResult<T> =
-  | { status: "ok"; data: T }
-  | { status: "error"; error: AppError };
+  { status: "ok"; data: T } | { status: "error"; error: AppError };
 
 export function appError(userMessage: string): AppError {
   return {
