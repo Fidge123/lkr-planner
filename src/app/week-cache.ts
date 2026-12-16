@@ -3,9 +3,10 @@ import {
   queryOptions,
   replaceEqualDeep,
 } from "@tanstack/react-query";
-import type { ResolvedProject, WeekLoadPurpose } from "../generated/tauri";
+import type { WeekLoadPurpose } from "../generated/tauri";
 import type {
   loadWeekEvents,
+  ResolvedProject,
   resolveWeekProjects,
 } from "../services/assignments";
 import { toLocalISODate } from "./util";

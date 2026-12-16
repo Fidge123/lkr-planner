@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from "bun:test";
 import { onlineManager, QueryObserver } from "@tanstack/react-query";
+import type { WeekLoadPurpose } from "../generated/tauri";
 import type {
   CalendarCellEvent,
   EmployeeWeekEvents,
-  WeekLoadPurpose,
-} from "../generated/tauri";
+} from "../services/assignments";
 import { createQueryClient } from "./query-client";
 import { createWeekCache, lastLoadedAt } from "./week-cache";
 import type { WeekData } from "./week-data";

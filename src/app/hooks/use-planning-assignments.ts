@@ -5,7 +5,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
-import type { CalendarCellEvent } from "../../generated/tauri";
+import type { CalendarCellEvent } from "../../services/assignments";
 import {
   loadWeekEvents,
   resolveWeekProjects,

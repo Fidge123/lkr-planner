@@ -1,9 +1,7 @@
 import { describe, expect, it, jest, setSystemTime } from "bun:test";
 import { act, screen } from "@testing-library/react";
-import type {
-  CalendarCellEvent,
-  PlanningContactRecord,
-} from "../../generated/tauri";
+import type { PlanningContactRecord } from "../../generated/tauri";
+import type { CalendarCellEvent } from "../../services/assignments";
 import { renderComponent } from "../../test/render-component";
 import { WeekTable } from "./week-table";
 

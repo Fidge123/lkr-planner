@@ -1,11 +1,11 @@
 import { CalendarDays } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type {
-  CalendarCellEvent,
   EmployeeSetting,
   Holiday,
   PlanningContactRecord,
 } from "../../generated/tauri";
+import type { CalendarCellEvent } from "../../services/assignments";
 import type { DropPreview } from "../hooks/use-appointment-drag";
 import { useToday } from "../hooks/use-today";
 import type { CellEvent } from "../types";
