@@ -20,7 +20,6 @@ use crate::integrations::zep::{
 static DAYLITE_CALENDAR_SYNC: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 #[tauri::command]
-#[specta::specta]
 pub async fn daylite_list_contacts(
     app: tauri::AppHandle,
 ) -> Result<Vec<PlanningContactRecord>, AppError> {
@@ -58,7 +57,6 @@ pub async fn daylite_list_contacts(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn zep_save_and_test_calendar(
     app: tauri::AppHandle,
     daylite_contact_reference: String,

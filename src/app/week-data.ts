@@ -34,7 +34,7 @@ export function projectRefsOf(week: WeekData): string[] {
   const refs = new Set<string>();
   for (const events of Object.values(week.eventsByEmployee)) {
     for (const event of events) {
-      if (event.kind === "assignment" && event.projectRef !== null) {
+      if (event.kind === "assignment" && event.projectRef != null) {
         refs.add(event.projectRef);
       }
     }
@@ -48,7 +48,7 @@ export function applyResolvedProjects(
   resolved: Partial<Record<string, ResolvedProject | null>>,
 ): WeekData {
   return mapEvents(week, (event) => {
-    if (event.projectRef === null || !(event.projectRef in resolved)) {
+    if (event.projectRef == null || !(event.projectRef in resolved)) {
       return event;
     }
     const project = resolved[event.projectRef];
@@ -79,7 +79,7 @@ export function settlePendingProjects(
   const settled = new Set(projectRefs);
   return mapEvents(week, (event) =>
     event.projectPending &&
-    event.projectRef !== null &&
+    event.projectRef != null &&
     settled.has(event.projectRef)
       ? { ...event, projectPending: false }
       : event,

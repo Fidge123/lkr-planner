@@ -32,7 +32,6 @@ pub struct FrontendErrorInput {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub fn telemetry_capture_frontend_error(app: tauri::AppHandle, error: FrontendErrorInput) {
     let event = TelemetryEvent::error_occurred(
         error.source.operation(),

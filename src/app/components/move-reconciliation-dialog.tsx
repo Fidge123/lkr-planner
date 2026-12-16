@@ -103,6 +103,4 @@ export interface MoveReconciliation {
 }
 
 type ReconciliationChoice =
-  | "retryDeleteSource"
-  | "keepOldDeleteNew"
-  | "keepBoth";
+  "retryDeleteSource" | "keepOldDeleteNew" | "keepBoth";

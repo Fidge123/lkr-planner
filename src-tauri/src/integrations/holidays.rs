@@ -3,7 +3,6 @@ use crate::integrations::telemetry::events::{Integration, Operation};
 use crate::integrations::telemetry::observe::{observe, record_failure, RequestFailure};
 
 #[tauri::command]
-#[specta::specta]
 pub async fn get_holidays_for_week(
     app: tauri::AppHandle,
     week_start: String,

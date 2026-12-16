@@ -133,12 +133,12 @@ export function toCellEvent(
     title: event.title,
     color,
     categoryColor,
-    startTime: event.startTime,
-    endTime: event.endTime,
-    href: event.href,
-    projectRef: event.projectRef,
-    projectStatus: event.projectStatus,
-    orderIndex: event.orderIndex,
+    startTime: event.startTime ?? null,
+    endTime: event.endTime ?? null,
+    href: event.href ?? null,
+    projectRef: event.projectRef ?? null,
+    projectStatus: event.projectStatus ?? null,
+    orderIndex: event.orderIndex ?? null,
     projectPending: event.projectPending,
   };
 }

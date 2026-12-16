@@ -2,7 +2,6 @@ use crate::integrations::telemetry::events::{Integration, Operation};
 use crate::integrations::telemetry::observe::observe;
 
 #[tauri::command]
-#[specta::specta]
 pub async fn zep_test_credentials(
     app: tauri::AppHandle,
     root_url: String,
@@ -28,7 +27,6 @@ pub async fn zep_test_credentials(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn zep_save_credentials(
     app: tauri::AppHandle,
     root_url: String,
@@ -56,7 +54,6 @@ pub async fn zep_save_credentials(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn zep_load_credentials(
     app: tauri::AppHandle,
 ) -> Result<Option<ZepCredentialsInfo>, AppError> {
@@ -86,7 +83,6 @@ pub async fn zep_load_credentials(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn zep_discover_calendars(app: tauri::AppHandle) -> Result<Vec<ZepCalendar>, AppError> {
     observe(
         &app,

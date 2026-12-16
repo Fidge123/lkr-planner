@@ -4,8 +4,7 @@ import { appError } from "../test/app-error";
 import { mockCommands } from "../test/mock-commands";
 
 type OpenProjectResult =
-  | { status: "ok"; data: null }
-  | { status: "error"; error: AppError };
+  { status: "ok"; data: null } | { status: "error"; error: AppError };
 
 const mockOpenProject = mock(
   (_projectRef: string): Promise<OpenProjectResult> =>
